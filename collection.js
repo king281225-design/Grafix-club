@@ -26,6 +26,7 @@
     const C = typeof GCCatalogue !== "undefined" && GCCatalogue;
     if (!C) return "";
     if (id === "steel-acrylic-letters") return "₹65 – ₹130 per inch";
+    if (C.byId.has(id)) return C.priceLine(C.byId.get(id)); // item points straight at a price-list product
     const p = C.byId.get(PRICE_OF[id]);
     if (!p || p.price == null) return "";
     return (id === "acrylic-name-plate" ? "From " : "") + C.priceLine(p);
@@ -41,6 +42,12 @@
   const I = (id, cat, title, file, w, h, alt, product, sub) => ({ id, cat, title, file, w, h, alt, product, sub, priceText: priceText(product) });
   const ORDER = CATS.map(c => c.key);
   const items = [
+    I("pl-wood-leaf-name", "plates", "Wood plate with gold leaves and 3D numbers", "d170-wood-leaf-name-plate", 203, 248, "Name plate idea: dark wood-look plate with raised gold house number 23, a script family name and gold leaf motifs", "plate-cutting", "Cut acrylic plate with gold leaves"),
+    I("pl-gold-black-room", "plates", "Gold and black room number plates", "d171-gold-black-room-plates", 236, 314, "Room plate idea: two gold and black plates with a script name on the gold part and a gold number 5 on the black part", "plate-cutting", "Gold and black room plates"),
+    I("pl-wood-gold-520", "plates", "Wood and gold plate with cut numbers", "d172-wood-gold-sweet-home", 225, 225, "Name plate idea: wood panel with a brushed gold plate, cut-out number 520 and the words Sweet Home", "plate-cutting", "Wood and gold house number plate"),
+    I("pl-lit-slot-1002", "plates", "Door number plate with lit slot", "d173-lit-slot-number-plate", 318, 423, "Door plate idea: black frame with a softly lit slot and the room number 1002 on a wooden door", "plate-light", "Backlit door number plate"),
+    I("pl-black-gold-1105", "plates", "Black and gold number plate", "d174-black-gold-welcome-1105", 450, 450, "Number plate idea: black plate with a gold arrow shape, raised gold number 1105 and the word Welcome", "plate-cutting", "Black and gold number plate"),
+    I("pl-wood-black-102", "plates", "Wood and black plate with cut number", "d175-wood-black-102", 200, 200, "Number plate idea: wood-look plate with a black base and a cut-out number 102", "plate-cutting", "Wood and black number plate"),
     I("pl-bhatia-recessed", "plates", "White plate in a lit wall recess", "d125-bhatia-white-recessed", 1000, 750, "Name plate idea: white plate with an Om symbol, family name and address in brown, set in a wall recess with warm light around the edge", "led-name-plate", "White plate in a lit recess"),
     I("pl-ratnasagar-maroon", "plates", "Maroon plate with gold script", "d126-ratnasagar-maroon-gold", 1000, 1000, "Name plate idea: maroon wood-look plate with a gold frame, gold leaf corners, gold script names and a flat number, beside a front door", "steel-name-plate", "Maroon and gold plate"),
     I("pl-tree-hanging", "plates", "Wood plate with tree and hanging name tag", "d127-wood-tree-hanging", 1000, 729, "Name plate idea: black wave-shaped plate on wood with a gold tree and birds, gold script home name, and a small wooden tag hanging below with two names and a red heart", "acrylic-name-plate", "Layered plate with hanging tag"),
@@ -108,6 +115,14 @@
     I("led-rathods", "plates", "Round backlit plate with Krishna", "d21-rathods", 750, 562, "Name plate idea: round backlit plate with a Krishna figure, a flute, a script name, a house number and a flower border, glowing around the edge", "led-name-plate", "Round plate with edge glow"),
     I("led-gold-3d", "led", "Gold 3D letters with warm backlight", "d22-gold-3d-letters", 736, 736, "Shop sign idea: shiny gold 3D block letters with a leaf symbol and a warm halo glow on a white wall", "acrylic-led-letters", "Gold 3D letters, halo-lit"),
     I("led-directory", "led", "Backlit directory sign", "d13-backlit-directory", 506, 900, "Sign idea: tall dark rounded board with a warm halo glow, a circular logo and wood-look arrow panels for directions", "led-shop-board", "Backlit directory board"),
+    I("ac-espresso-halo-script", "acrylic", "Black script letters with warm halo", "d162-espresso-halo-script", 447, 447, "Letter idea: black 3D script letters spelling Espresso on a white brick wall with a warm halo glow behind them", "letter-acrylic-light", "Halo-lit acrylic script letters"),
+    I("ac-gold-edge-letter-b", "acrylic", "Lit acrylic letter B with gold edge", "d163-gold-edge-letter-b", 224, 224, "Letter idea: glowing yellow-lit 3D acrylic letter B with a polished gold edge, shown from an angle", "letter-acrylic-light", "Lit acrylic letter with gold edge"),
+    I("ac-gold-backlit-script", "acrylic", "Gold backlit script letters", "d164-gold-backlit-script", 554, 554, "Letter idea: gold metal script letters spelling Beauty on a textured brick wall with a warm backlight glow", "letter-steel-light", "Backlit gold steel script letters"),
+    I("ac-white-gold-letter-n", "acrylic", "White acrylic letter N with gold edge", "d165-white-gold-letter-n", 447, 447, "Letter idea: large white acrylic letter N with a thin gold metal edge on a marble shelf with flowers", "letter-acrylic-plain", "White acrylic letter with gold edge"),
+    I("ac-black-halo-letter-s", "acrylic", "Black halo-lit letter S", "d166-black-halo-letter-s", 201, 179, "Letter idea: thick black 3D letter S with a soft white halo glow behind it on a dark wall", "letter-acrylic-light", "Black acrylic letter with halo light"),
+    I("ac-gold-backlit-letters", "acrylic", "Gold mirror steel letters with backlight", "d167-gold-backlit-letters", 247, 218, "Letter idea: polished gold mirror steel 3D letters spelling GOLD with a warm backlight glow", "letter-steel-light", "Backlit gold steel letters"),
+    I("ac-brushed-gold-letter-s", "acrylic", "Brushed gold steel letter S", "d168-brushed-gold-letter-s", 554, 553, "Letter idea: brushed gold steel 3D letter S shown from several angles", "letter-steel-plain", "Brushed gold steel letters, no light"),
+    I("ac-front-lit-letter-s-metal", "acrylic", "Front-lit letter S with metal edge", "d169-front-lit-letter-s-metal", 225, 225, "Letter idea: white front-lit 3D letter S with a copper-gold metal edge and a power wire", "letter-steel-light", "Front-lit letter with metal edge"),
     I("ac-beauty-halo", "plates", "Round white acrylic sign with gold ring", "d40-beauty-halo", 784, 1056, "Wall sign idea: round white acrylic sign with a gold mirror ring and black 3D lettering on a wood-slat wall", "acrylic-name-plate", "Round acrylic sign with gold mirror ring"),
     I("ac-frosted", "plates", "Frosted acrylic lobby sign", "d23-frosted-acrylic", 900, 675, "Office sign idea: frosted acrylic panel on silver standoffs with black raised letters and a leaf logo", "acrylic-name-plate", "Frosted acrylic with raised letters"),
     I("ac-gold-leaf", "plates", "Black and gold leaf plate", "d5-priyanka-abhishek", 900, 600, "Name plate idea: black acrylic plate with gold mirror leaf motif and gold script names", "acrylic-name-plate", "Black acrylic with gold lettering"),
