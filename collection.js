@@ -13,11 +13,22 @@
   const LS_FAV = "gc.collection.fav";
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
-  /* the price comes from the price list (catalogue.js) so it can never drift from it */
+  /* Design ideas are mapped to the price list (catalogue.js) so the price shown can never drift from it.
+     Plates are priced per sq inch, letters per inch, neon per sq ft; anything else is "price on request". */
+  const PRICE_OF = {
+    "acrylic-name-plate": "plate-vinyl",       // from the acrylic vinyl plate rate
+    "led-name-plate": "plate-light",
+    "neon-name-sign": "neon-light",
+    "acrylic-led-letters": "letter-acrylic-light",
+    "steel-acrylic-letters": null              // mixed steel / acrylic: shown as a range below
+  };
   const priceText = id => {
-    const p = typeof GCCatalogue !== "undefined" && GCCatalogue.byId.get(id);
-    if (!p) return "";
-    return p.basis === "from" ? "From " + N.money(p.price) : N.money(p.price) + " " + p.unit;
+    const C = typeof GCCatalogue !== "undefined" && GCCatalogue;
+    if (!C) return "";
+    if (id === "steel-acrylic-letters") return "₹65 – ₹130 per inch";
+    const p = C.byId.get(PRICE_OF[id]);
+    if (!p || p.price == null) return "";
+    return (id === "acrylic-name-plate" ? "From " : "") + C.priceLine(p);
   };
   const CATS = [
     { key: "plates", label: "Name Plates" },
@@ -30,6 +41,8 @@
   const I = (id, cat, title, file, w, h, alt, product, sub) => ({ id, cat, title, file, w, h, alt, product, sub, priceText: priceText(product) });
   const ORDER = CATS.map(c => c.key);
   const items = [
+    I("pl-gold-black-numeral", "plates", "Gold frame plate with black numeral panel", "d160-gold-plate-black-numeral", 1000, 750, "Number plate idea: gold metal frame around a black panel with gold house number 102 and a family name below", "steel-name-plate", "Gold and black number plate"),
+    I("pl-wood-black-number", "plates", "Wood plate with black number panel", "d161-wood-black-number-plate", 1000, 750, "Number plate idea: wood grain plate with a black acrylic panel and a white flat number 214", "acrylic-name-plate", "Wood and black number plate"),
     I("pl-bhatia-recessed", "plates", "White plate in a lit wall recess", "d125-bhatia-white-recessed", 1000, 750, "Name plate idea: white plate with an Om symbol, family name and address in brown, set in a wall recess with warm light around the edge", "led-name-plate", "White plate in a lit recess"),
     I("pl-ratnasagar-maroon", "plates", "Maroon plate with gold script", "d126-ratnasagar-maroon-gold", 1000, 1000, "Name plate idea: maroon wood-look plate with a gold frame, gold leaf corners, gold script names and a flat number, beside a front door", "steel-name-plate", "Maroon and gold plate"),
     I("pl-tree-hanging", "plates", "Wood plate with tree and hanging name tag", "d127-wood-tree-hanging", 1000, 729, "Name plate idea: black wave-shaped plate on wood with a gold tree and birds, gold script home name, and a small wooden tag hanging below with two names and a red heart", "acrylic-name-plate", "Layered plate with hanging tag"),
@@ -153,6 +166,10 @@
     I("ac-clear-phone-stand", "acrylic", "Clear acrylic phone stand with engraved logo", "d151-clear-phone-stand", 554, 554, "Desk idea: clear acrylic phone stand with an engraved lion logo and brand name, on a black background", "acrylic-name-plate", "Clear phone stand with engraved logo"),
     I("ac-photo-frame", "acrylic", "Clear acrylic photo frame on standoffs", "d152-acrylic-photo-frame", 447, 447, "Gift idea: clear acrylic photo frame held by four silver standoffs, with a family photo, on a shelf beside a plant", "acrylic-name-plate", "Clear acrylic photo frame"),
     I("ac-hotel-brown-desk-sign", "acrylic", "Brown acrylic desk sign with logo", "d153-hotel-brown-desk-sign", 447, 447, "Desk sign idea: rounded brown acrylic sign with a printed leaf logo, five gold stars and a clear acrylic base, on a peach background", "acrylic-name-plate", "Brown acrylic desk sign on clear base"),
+    I("ac-brass-3d-letters", "acrylic", "Gold brass-look 3D letters", "d156-brass-3d-letters", 1000, 750, "Letter idea: raised 3D letters in polished gold brass finish spelling a family name on a dark grey wall", "steel-acrylic-letters", "Gold steel letters, no light"),
+    I("ac-backlit-steel-letters", "acrylic", "Backlit steel letters with warm glow", "d157-backlit-steel-letters", 1000, 750, "Letter idea: dark steel letters with a gold edge and a warm amber backlight glowing around them on a dark wall", "steel-acrylic-letters", "Backlit steel letters"),
+    I("ac-channel-letters", "acrylic", "White acrylic channel letters", "d158-acrylic-channel-letters", 1000, 750, "Letter idea: thick white 3D acrylic channel letters lit from inside with a cool glow on a navy wall", "steel-acrylic-letters", "Lit acrylic channel letters"),
+    I("ac-gold-mirror-letter", "acrylic", "Gold mirror acrylic letter", "d159-gold-mirror-letter", 1000, 750, "Letter idea: single large serif letter S in gold mirror acrylic with a soft shadow on a blush pink wall", "steel-acrylic-letters", "Gold mirror acrylic letter"),
     I("ac-clear-display-risers", "acrylic", "Clear acrylic display risers", "d154-clear-display-risers", 678, 452, "Shop display idea: clear and smoked acrylic risers, steps and round stands holding perfume bottles and jewellery on a marble counter", "acrylic-name-plate", "Clear and smoked acrylic display stands"),
     I("ac-photo-lamp", "acrylic", "Acrylic photo plaque on wood base", "d155-wedding-photo-lamp", 450, 450, "Gift idea: clear acrylic photo plaque with a couple photo and a script caption, standing on a light wooden base", "acrylic-name-plate", "Acrylic photo plaque on wooden base"),
     I("pl-hindi-ganesha-black", "plates", "Black plate with Ganesha and Hindi name", "d86-hindi-ganesha-black", 1000, 750, "Name plate idea: glossy black plate with a gold Ganesha line drawing and a Hindi name in gold, backlit on a stone wall", "led-name-plate", "Backlit plate with Ganesha and Hindi name"),

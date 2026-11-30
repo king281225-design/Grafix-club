@@ -9,8 +9,8 @@
   "use strict";
   const C = GCCatalogue, { $, announce, waUrl, attachSuggest } = GC;
   const PAGE_SIZE = 9;
-  const FACET_TITLES = { cat: "Category", price: "Price", lit: "Lighting", mat: "Material", basis: "Price type" };
-  const FACET_ORDER = ["cat", "price", "lit", "mat", "basis"];
+  const FACET_TITLES = { cat: "Category", lit: "Lighting", mat: "Material", basis: "Price type" };
+  const FACET_ORDER = ["cat", "lit", "mat", "basis"];
   const results = $("#results"), pager = $("#pager"), heading = $("#resultsHeading"), countEl = $("#resultCount");
   const input = $("#pageSearch"), sortSel = $("#sortSel"), filterForm = $("#filterForm"), activeBox = $("#activeFilters");
   const filtersEl = $("#filters"), filtersSummary = $("#filtersSummary"), skeleton = $("#skeleton");
@@ -81,8 +81,8 @@
 
   /* ---------------- rendering ---------------- */
   function priceNode(p) {
-    const unit = p.unit === "from" ? "" : " / " + p.unit.replace(/^per /, "");
-    return h("p", { class: "price" }, ["From ", h("b", { text: C.formatPrice(p.price) }), unit]);
+    if (p.price == null) return h("p", { class: "price" }, [h("b", { text: "Price on request" }), " – send size and photo"]);
+    return h("p", { class: "price" }, [h("b", { text: C.formatPrice(p.price) }), " " + p.unit]);
   }
   function card(p) {
     const cat = C.catByName.get(p.cat);
@@ -193,7 +193,7 @@
       if (res.mode === "partial") msg += " No product matches every word, so these match some of them.";
     }
     countEl.textContent = msg;
-    $("#unitNote").hidden = !(state.sort.startsWith("price") || state.price.length);
+    $("#unitNote").hidden = !state.sort.startsWith("price");
     renderPager(pg);
     heading.textContent = state.q ? "Results for “" + state.q + "”" : (chipCount ? "Filtered results" : "All products and services");
     document.title = (state.q ? state.q + " – " : "") + "Search products and prices | Grafix Club";

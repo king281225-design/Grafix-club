@@ -13,8 +13,8 @@
 
    To add a product: append an object to PRODUCTS.
    Fields: id, cat, name, desc, price (₹, starting price), unit
-   (text shown after the price), basis (sqft | inch | piece |
-   from), lit (true if illuminated), materials[], tags[], image
+   (text shown after the price; price is null when "on request"),
+   basis (sqin | inch | sqft | request), lit (true if illuminated), materials[], tags[], image
    (file name in assets/shop without .jpg), studio (optional
    Neon Studio preset key).
    ========================================================= */
@@ -33,21 +33,25 @@
   ];
 
   const PRODUCTS = [
-    // ---- Neon Signs
-    { id: "neon-name-sign", cat: "Neon Signs", name: "Custom neon name sign", desc: "Up to 2 ft wide, 12V LED neon", price: 2499, unit: "from", basis: "from", lit: true, materials: ["LED neon"], tags: ["name", "birthday", "wedding", "custom", "cafe"], image: "d1-ram-harleen", studio: "name" },
-    { id: "neon-logo-quote", cat: "Neon Signs", name: "Custom neon logo / quote", desc: "Priced by area, any colour", price: 800, unit: "per sq ft", basis: "sqft", lit: true, materials: ["LED neon"], tags: ["logo", "quote", "business", "custom"], image: "d31-happy-place-orange", studio: "name" },
-    { id: "neon-acrylic-backboard", cat: "Neon Signs", name: "Neon + acrylic backboard", desc: "Cut-to-shape or rectangle", price: 1000, unit: "per sq ft", basis: "sqft", lit: true, materials: ["LED neon", "Acrylic"], tags: ["backboard", "backing"], image: "d28-coffee", studio: "name" },
+    // ---- Name Plates (plates are priced per square inch: length x width in inches)
+    { id: "plate-vinyl", cat: "Name Plates", name: "Acrylic vinyl plate", desc: "Acrylic plate with vinyl lettering, priced per sq inch", price: 4, unit: "per sq inch", basis: "sqin", lit: false, materials: ["Acrylic", "Vinyl"], tags: ["name plate", "home", "office", "clinic", "vinyl"], image: "d5-priyanka-abhishek" },
+    { id: "plate-cutting", cat: "Name Plates", name: "Acrylic cutting plate", desc: "Cut acrylic lettering and shapes, priced per sq inch", price: 8, unit: "per sq inch", basis: "sqin", lit: false, materials: ["Acrylic"], tags: ["name plate", "cut", "cutting", "home", "office"], image: "d128-black-gold-jali-tree" },
+    { id: "plate-light", cat: "Name Plates", name: "Light plate", desc: "Backlit plate, priced per sq inch", price: 15, unit: "per sq inch", basis: "sqin", lit: true, materials: [], tags: ["name plate", "backlit", "led", "warm white", "cool white"], image: "d3-rohit-ananya" },
+    { id: "steel-name-plate", cat: "Name Plates", name: "Steel letter name plate", desc: "Gold / silver / black", price: null, unit: "on request", basis: "request", lit: false, materials: ["Steel"], tags: ["gold", "silver", "black", "letters"], image: "d7-solanki" },
     // ---- LED Boards
-    { id: "led-shop-board", cat: "LED Boards", name: "LED shop sign board", desc: "Backlit, outdoor-ready", price: 600, unit: "per sq ft", basis: "sqft", lit: true, materials: [], tags: ["shop", "outdoor", "signage", "backlit", "signboard"], image: "d12-restaurant-board" },
-    { id: "acrylic-led-letters", cat: "LED Boards", name: "3D acrylic LED letters", desc: "Front-lit or halo-lit", price: 750, unit: "per sq ft", basis: "sqft", lit: true, materials: ["Acrylic"], tags: ["3d", "front-lit", "halo-lit", "letters", "shop"], image: "d10-halo-letters" },
-    // ---- Name Plates
-    { id: "acrylic-name-plate", cat: "Name Plates", name: "Acrylic name plate", desc: "Home, office, clinic", price: 699, unit: "from", basis: "from", lit: false, materials: ["Acrylic"], tags: ["home", "office", "clinic"], image: "d5-priyanka-abhishek" },
-    { id: "steel-name-plate", cat: "Name Plates", name: "Steel letter name plate", desc: "Gold / silver / black", price: 1499, unit: "from", basis: "from", lit: false, materials: ["Steel"], tags: ["gold", "silver", "black", "letters"], image: "d7-solanki" },
-    { id: "led-name-plate", cat: "Name Plates", name: "LED backlit name plate", desc: "Warm or cool white", price: 1999, unit: "from", basis: "from", lit: true, materials: [], tags: ["backlit", "warm white", "cool white", "led"], image: "d3-rohit-ananya" },
-    // ---- Acrylic Work (formerly "Steel Letters & Stickers")
-    { id: "steel-acrylic-letters", cat: "Acrylic Work", name: "Steel / acrylic letters", desc: "Brushed steel, gold, black", price: 150, unit: "per inch", basis: "inch", lit: false, materials: ["Steel", "Acrylic"], tags: ["letters", "gold", "black", "brushed"], image: "d2-sharma" },
-    { id: "car-decal", cat: "Acrylic Work", name: "Car decal / graphics", desc: "Vinyl cut, any design", price: 399, unit: "from", basis: "from", lit: false, materials: ["Vinyl"], tags: ["car", "graphics", "vinyl cut"], image: "i-car-decal" },
-    { id: "computerised-sticker", cat: "Acrylic Work", name: "Computerised sticker", desc: "Name, logo, small decals", price: 49, unit: "per piece", basis: "piece", lit: false, materials: ["Vinyl"], tags: ["decal", "logo", "name", "vinyl"], image: "i-vinyl-apply" }
+    { id: "led-shop-board", cat: "LED Boards", name: "LED shop sign board", desc: "Backlit, outdoor-ready", price: null, unit: "on request", basis: "request", lit: true, materials: [], tags: ["shop", "outdoor", "signage", "backlit", "signboard"], image: "d12-restaurant-board" },
+    // ---- Neon Signs
+    { id: "neon-light", cat: "Neon Signs", name: "Neon light", desc: "LED neon sign in any colour, priced by area", price: 700, unit: "per sq ft", basis: "sqft", lit: true, materials: ["LED neon"], tags: ["name", "logo", "quote", "birthday", "wedding", "custom", "cafe", "business"], image: "d1-ram-harleen", studio: "name" },
+    { id: "neon-name-sign", cat: "Neon Signs", name: "Custom neon name sign", desc: "Up to 2 ft wide, 12V LED neon", price: null, unit: "on request", basis: "request", lit: true, materials: ["LED neon"], tags: ["name", "birthday", "wedding", "custom", "cafe"], image: "d31-happy-place-orange", studio: "name" },
+    { id: "neon-acrylic-backboard", cat: "Neon Signs", name: "Neon + acrylic backboard", desc: "Cut-to-shape or rectangle", price: null, unit: "on request", basis: "request", lit: true, materials: ["LED neon", "Acrylic"], tags: ["backboard", "backing"], image: "d28-coffee", studio: "name" },
+    // ---- Acrylic Work (letters are priced per inch)
+    { id: "letter-acrylic-light", cat: "Acrylic Work", name: "Acrylic letters with light", desc: "3D acrylic letters, front-lit or halo-lit", price: 80, unit: "per inch", basis: "inch", lit: true, materials: ["Acrylic"], tags: ["letters", "3d", "front-lit", "halo-lit", "shop", "led"], image: "d10-halo-letters" },
+    { id: "letter-acrylic-plain", cat: "Acrylic Work", name: "Acrylic letters without light", desc: "3D acrylic letters, no lighting", price: 65, unit: "per inch", basis: "inch", lit: false, materials: ["Acrylic"], tags: ["letters", "3d", "shop"], image: "d2-sharma" },
+    { id: "letter-steel-light", cat: "Acrylic Work", name: "Steel letters with light", desc: "Steel letters, backlit or front-lit", price: 130, unit: "per inch", basis: "inch", lit: true, materials: ["Steel"], tags: ["letters", "backlit", "gold", "brass", "led", "shop"], image: "d12-restaurant-board" },
+    { id: "letter-steel-plain", cat: "Acrylic Work", name: "Steel letters without light", desc: "Brushed steel, gold, black", price: 90, unit: "per inch", basis: "inch", lit: false, materials: ["Steel"], tags: ["letters", "gold", "black", "brushed", "brass"], image: "d7-solanki" },
+    { id: "letter-chemical", cat: "Acrylic Work", name: "Chemical letters", desc: "Chemical letters made to your size", price: 100, unit: "per inch", basis: "inch", lit: false, materials: [], tags: ["letters", "chemical"], image: "d2-sharma" },
+    { id: "car-decal", cat: "Acrylic Work", name: "Car decal / graphics", desc: "Vinyl cut, any design", price: null, unit: "on request", basis: "request", lit: false, materials: ["Vinyl"], tags: ["car", "graphics", "vinyl cut"], image: "i-car-decal" },
+    { id: "computerised-sticker", cat: "Acrylic Work", name: "Computerised sticker", desc: "Name, logo, small decals", price: null, unit: "on request", basis: "request", lit: false, materials: ["Vinyl"], tags: ["decal", "logo", "name", "vinyl"], image: "i-vinyl-apply" }
   ];
 
   /** Alt text for card photos. "d*" are design pictures (assets/designs); "p*" are the shop's own photos (assets/shop); "i-*" are free-licence stock photos (assets/ideas),
@@ -64,6 +68,7 @@
     "d5-priyanka-abhishek": "Name plate idea: black acrylic plate with gold leaf motif and gold script names",
     "d7-solanki": "Name plate idea: walnut plate with a brass frame and raised brass lettering",
     "d3-rohit-ananya": "Name plate idea: frosted plate with a warm backlight and script names",
+    "d128-black-gold-jali-tree": "Name plate idea: tall black plate with a gold border and a gold cut-out tree pattern",
     "i-car-decal": "Car with vinyl decals and graphics (illustrative photo)",
     "i-vinyl-apply": "Installer applying a white vinyl wrap to a car (illustrative photo)",
   };
@@ -71,16 +76,10 @@
   /* ---------------- facets ---------------- */
   const LIT = [{ id: "yes", label: "Illuminated" }, { id: "no", label: "Not illuminated" }];
   const BASES = [
-    { id: "sqft", label: "Per sq ft" },
+    { id: "sqin", label: "Per sq inch" },
     { id: "inch", label: "Per inch" },
-    { id: "piece", label: "Per piece" },
-    { id: "from", label: "Fixed starting price" }
-  ];
-  const PRICE_BANDS = [
-    { id: "lt500", label: "Under ₹500", min: 0, max: 499 },
-    { id: "500-999", label: "₹500 – ₹999", min: 500, max: 999 },
-    { id: "1000-1999", label: "₹1,000 – ₹1,999", min: 1000, max: 1999 },
-    { id: "2000+", label: "₹2,000 and above", min: 2000, max: Infinity }
+    { id: "sqft", label: "Per sq ft" },
+    { id: "request", label: "Price on request" }
   ];
   const SORTS = [
     { id: "relevance", label: "Relevance" },
@@ -94,7 +93,7 @@
     PRODUCTS.forEach(p => p.materials.forEach(m => counts.set(m, (counts.get(m) || 0) + 1)));
     return [...counts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(([label]) => ({ id: slugify(label), label }));
   })();
-  const FACETS = { cat: CATEGORIES.map(c => ({ id: c.slug, label: c.name })), lit: LIT, mat: MATERIALS, price: PRICE_BANDS, basis: BASES };
+  const FACETS = { cat: CATEGORIES.map(c => ({ id: c.slug, label: c.name })), lit: LIT, mat: MATERIALS, basis: BASES };
   const byId = new Map(PRODUCTS.map(p => [p.id, p]));
   /* old category links keep working after a rename */
   const CAT_ALIASES = { "steel-letters-stickers": "acrylic-work" };
@@ -102,6 +101,8 @@
   const catByName = new Map(CATEGORIES.map(c => [c.name, c]));
 
   const formatPrice = n => "₹" + Number(n).toLocaleString("en-IN");
+  /** "₹80 per inch" or "Price on request" */
+  const priceLine = p => (p.price == null ? "Price on request" : formatPrice(p.price) + " " + p.unit);
 
   /* ---------------- text matching ---------------- */
   const fold = s => String(s == null ? "" : s).normalize("NFKD").replace(/[\u0300-\u036F]/g, "").toLowerCase();
@@ -220,12 +221,10 @@
   }
 
   /* ---------------- filters / sort / paging ---------------- */
-  const inBand = (p, id) => { const b = PRICE_BANDS.find(x => x.id === id); return !!b && p.price >= b.min && p.price <= b.max; };
   const facetTests = {
     cat: (p, v) => (catBySlug.get(v) || {}).name === p.cat,
     mat: (p, v) => p.materials.some(m => slugify(m) === v),
     lit: (p, v) => (v === "yes") === p.lit,
-    price: inBand,
     basis: (p, v) => p.basis === v
   };
   /** OR within a facet, AND across facets. `skip` ignores one facet (used for facet counts). */
@@ -251,8 +250,10 @@
   function sortResults(list, sort) {
     const arr = list.slice();
     const prod = r => r.product || r;
-    if (sort === "price-asc") arr.sort((a, b) => prod(a).price - prod(b).price || (a.order || 0) - (b.order || 0));
-    else if (sort === "price-desc") arr.sort((a, b) => prod(b).price - prod(a).price || (a.order || 0) - (b.order || 0));
+    const none = x => prod(x).price == null; // "price on request" items always sort last
+    const ord = (a, b) => (a.order || 0) - (b.order || 0);
+    if (sort === "price-asc") arr.sort((a, b) => none(a) - none(b) || (none(a) ? 0 : prod(a).price - prod(b).price) || ord(a, b));
+    else if (sort === "price-desc") arr.sort((a, b) => none(a) - none(b) || (none(a) ? 0 : prod(b).price - prod(a).price) || ord(a, b));
     else if (sort === "name") arr.sort((a, b) => prod(a).name.localeCompare(prod(b).name));
     return arr; // "relevance" keeps search order
   }
@@ -263,7 +264,7 @@
   }
 
   /* ---------------- URL state ---------------- */
-  const emptyState = () => ({ q: "", cat: [], mat: [], lit: [], price: [], basis: [], sort: "relevance", page: 1 });
+  const emptyState = () => ({ q: "", cat: [], mat: [], lit: [], basis: [], sort: "relevance", page: 1 });
   const cleanQuery = s => Array.from(String(s || "").replace(/[\u0000-\u001F\u007F-\u009F\u200B-\u200F\u2028\u2029\uFEFF]/g, " ").replace(/\s+/g, " ").trim()).slice(0, 80).join("");
   /** Parse a query string into a validated state. Unknown values are dropped. */
   function parseState(search) {
@@ -302,7 +303,7 @@
       if (words(c.name).join(" ").startsWith(qFold) || c.slug.startsWith(fold(q).replace(/\s+/g, "-")) || (c.keys || []).some(k => k.startsWith(qFold))) out.push({ type: "category", label: c.name, sub: "Category", href: searchHref({ cat: [c.slug] }), cat: c.slug });
     });
     res.results.slice(0, Math.max(0, limit - 1 - out.length)).forEach(r => out.push({
-      type: "product", label: r.product.name, sub: r.product.cat + " · from " + formatPrice(r.product.price) + (r.product.unit === "from" ? "" : " " + r.product.unit),
+      type: "product", label: r.product.name, sub: r.product.cat + " · " + (r.product.price == null ? "price on request" : formatPrice(r.product.price) + " " + r.product.unit),
       href: searchHref({ q: r.product.name }), id: r.product.id
     }));
     if (res.mode === "fuzzy" && res.corrected) out.unshift({ type: "didyoumean", label: "Did you mean “" + res.corrected + "”?", sub: "Showing matches for the corrected spelling", href: searchHref({ q: res.corrected }), q: res.corrected });
@@ -311,7 +312,7 @@
   }
 
   return {
-    CATEGORIES, PRODUCTS, FACETS, SORTS, PRICE_BANDS, MATERIALS, IMAGE_ALT,
+    CATEGORIES, PRODUCTS, FACETS, SORTS, MATERIALS, IMAGE_ALT, priceLine,
     byId, catByName, catBySlug, formatPrice, slugify, fold, words,
     search, suggest, applyFilters, facetCounts, sortResults, paginate,
     emptyState, parseState, buildQuery, searchHref, cleanQuery

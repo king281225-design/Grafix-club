@@ -35,7 +35,7 @@ const CONFIG = {
   },
 
   /* ---- Neon Studio pricing (indicative; the shop confirms the final price) ---- */
-  neonRatePerSqFt: 800,            // custom neon, per sq ft  (price list: "Custom neon logo / quote")
+  neonRatePerSqFt: 700,            // neon light, per sq ft  (price list: "Neon Light")
   neonBackboardRatePerSqFt: 1000,  // neon + acrylic backboard, per sq ft (price list: "Neon + acrylic backboard")
   neonMinPrice: 1500,              // minimum estimate shown in the studio
   neonRgbRatePerSqFt: 0,           // RGB / multicolour neon, per sq ft. 0 = not set yet: RGB signs show "price on confirmation"
