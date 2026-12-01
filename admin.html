@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin | Grafix Club</title>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="theme-color" content="#07060b">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://api.github.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="admin.css">
+<script src="catalogue.js" defer></script>
+<script src="admin-auth.js" defer></script>
+<script src="admin.js" defer></script>
+</head>
+<body>
+
+<!-- ============ SIGN IN ============ -->
+<main class="login" id="loginView">
+  <form class="panel login-box" id="loginForm" autocomplete="on">
+    <img src="assets/logo/grafix-icon-192.png" alt="" width="72" height="72">
+    <h1>Grafix Club <span>Admin</span></h1>
+    <p class="muted">Sign in to add or change designs in the collection.</p>
+    <label for="uid">ID</label>
+    <input id="uid" name="username" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" required>
+    <label for="pw">Password</label>
+    <input id="pw" name="password" type="password" autocomplete="current-password" required>
+    <p class="msg err" id="loginMsg" role="alert" hidden></p>
+    <button class="btn gold" type="submit" id="loginBtn">Sign in</button>
+    <p class="fine"><a href="./">← Back to the website</a></p>
+  </form>
+</main>
+
+<!-- ============ APP ============ -->
+<div id="appView" hidden>
+  <header class="bar">
+    <div class="bar-in">
+      <strong class="brand">Grafix Club <span>Admin</span></strong>
+      <nav class="bar-actions">
+        <a class="btn ghost sm" href="./" target="_blank" rel="noopener">View website</a>
+        <button class="btn ghost sm" type="button" id="settingsBtn">GitHub connection</button>
+        <button class="btn ghost sm" type="button" id="logoutBtn">Sign out</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- connection / token -->
+    <section class="panel" id="connectPanel" hidden>
+      <h2>Connect to GitHub (one time)</h2>
+      <p class="muted">Publishing saves your changes into the website's GitHub repository, and the site updates by itself a minute later. For that, paste an access token below. It is stored only on this device, encrypted with your admin password.</p>
+      <ol class="how">
+        <li>Open <b>github.com → Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token</b>.</li>
+        <li>Repository access: <b>Only select repositories</b> → <b>grafix-club</b>.</li>
+        <li>Permissions → Repository permissions → <b>Contents: Read and write</b>. Set an expiry you are comfortable with (for example 1 year).</li>
+        <li>Copy the token (it starts with <code>github_pat_</code>) and paste it here.</li>
+      </ol>
+      <form id="tokenForm" autocomplete="off">
+        <label for="tok">GitHub token</label>
+        <input id="tok" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_…" required>
+        <p class="msg" id="tokMsg" role="status" hidden></p>
+        <div class="row"><button class="btn gold" type="submit">Save and connect</button><button class="btn ghost" type="button" id="tokForget" hidden>Forget token on this device</button></div>
+      </form>
+    </section>
+
+    <!-- editor -->
+    <section id="editor" hidden>
+      <div class="toolbar panel">
+        <div class="tb-left">
+          <label class="sr-only" for="catFilter">Show category</label>
+          <select id="catFilter"></select>
+          <label class="sr-only" for="searchBox">Search designs</label>
+          <input id="searchBox" type="search" placeholder="Search by name…">
+          <span class="muted" id="countText"></span>
+        </div>
+        <div class="tb-right">
+          <label class="btn ghost" for="fileIn">+ Upload images</label>
+          <input id="fileIn" type="file" accept="image/jpeg,image/png,image/webp" multiple hidden>
+          <button class="btn gold" type="button" id="publishBtn" disabled>Publish changes</button>
+        </div>
+      </div>
+      <p class="msg" id="statusMsg" role="status" hidden></p>
+      <p class="hint">New pictures are added at the top of the category you pick. Nothing goes live until you press <b>Publish changes</b>. Prices come from the price list, or write your own text.</p>
+      <ul class="list" id="list"></ul>
+    </section>
+  </main>
+</div>
+
+<noscript><p style="padding:2rem;color:#fff">The admin panel needs JavaScript.</p></noscript>
+</body>
+</html>
